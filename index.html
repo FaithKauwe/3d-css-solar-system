@@ -3,181 +3,360 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3d CSS</title>
+  <title>3D CSS Solar System</title>
 </head>
 <body>
 
-<!-- ***** Example 1 ***** -->
-
-<!-- Outer box with border -->
-<div class="container">
-  <div class="box"> <!-- Inner container -->
-    <div>Front</div><!-- front face -->
-    <div>Back</div> <!-- backface -->
+  <!-- Solar System Container -->
+  <div class="solar-system">
+    
+    <!-- Stars background -->
+    <div class="stars"></div>
+    
+    <!-- Sun -->
+    <div class="sun">
+      <div class="sun-rays"></div>
+    </div>
+    
+    <!-- Orbital Paths -->
+    <div class="orbit orbit-mercury"></div>
+    <div class="orbit orbit-venus"></div>
+    <div class="orbit orbit-earth"></div>
+    <div class="orbit orbit-mars"></div>
+    <div class="orbit orbit-jupiter"></div>
+    <div class="orbit orbit-saturn"></div>
+    <div class="orbit orbit-uranus"></div>
+    <div class="orbit orbit-neptune"></div>
+    
+    <!-- Planets -->
+    <div class="planet mercury">
+      <div class="planet-label">Mercury</div>
+    </div>
+    
+    <div class="planet venus">
+      <div class="planet-label">Venus</div>
+    </div>
+    
+    <div class="planet earth">
+      <div class="planet-label">Earth</div>
+    </div>
+    
+    <div class="planet mars">
+      <div class="planet-label">Mars</div>
+    </div>
+    
+    <div class="planet jupiter">
+      <div class="planet-label">Jupiter</div>
+    </div>
+    
+    <div class="planet saturn">
+      <div class="saturn-ring"></div>
+      <div class="planet-label">Saturn</div>
+    </div>
+    
+    <div class="planet uranus">
+      <div class="planet-label">Uranus</div>
+    </div>
+    
+    <div class="planet neptune">
+      <div class="planet-label">Neptune</div>
+    </div>
+    
+    <!-- Comet -->
+    <div class="comet">
+      <div class="comet-tail"></div>
+      <div class="comet-label">Comet</div>
+    </div>
+    
   </div>
-</div>
 
-<style>
-
-  .container {
-    width: 200px;
-    height: 200px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid red;
-    margin: 1rem;
-  } 
-
-  .box {
-    /* This is a red box that rotates on the y axis */
-    width: 120px;
-    height: 120px;
-    background-color: tomato;
-    position: relative;
-
-    /* This property determines whether children of the element
-    are flattened or transformed in 3d. See: https://developer.mozilla.org/en-US/docs/Web/CSS/transform-style */
-    transform-style: preserve-3d;
-
-    /* Apply the animation below */
-    animation-name: spin;
-    animation-duration: 10000ms;
-    animation-iteration-count: infinite;
-    animation-timing-function: linear;
-
-    & > div {
-      /* This is a circle with the word front or back */
-      width: 100px;
-      height: 100px;
-      background-color: wheat;
-      font-size: 24px;
-      text-align: center;
-      line-height: 100px;
-      border-radius: 50%;
-      position: absolute;
-      left: 10px;
-      top: 10px;
-      /* makes the object hidden from the back. */
-      /* backface-visibility: hidden; */
-      /* Pushes the circle away from the square on the z axis */
-      /* transform: translateZ(20px); */
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-   & > div:last-child {
-      /* The back circle is flipped 180deg */
-      transform: rotateY(180deg);
-      /* Try this, it should "push" the circle away from the square on the z axis */
-      /* transform: rotateY(180deg) translateZ(20px);  */
-    }
-  }
-
-  /* Notice we're animating the rotateY property, 
-  but we also need to set perspective! Setting only 
-  rotateY here would overwrite perspective from above */
-  @keyframes spin {
-    0% {
-      /* We spin the element on it's y axis */
-      /* When you transform an element you can determine the perspective of the transformation */
-      transform: perspective(400px) rotateY(0);
+    body {
+      background-color: #000;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-    100% {
-      transform: perspective(400px) rotateY(360deg);
-    }
-  }
-
-  body, html {
-    height: 100%;
-  }
-
-  body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-</style>
-
-
-
-
-
-
-
-
-
-
-<!-- ***** Example 2 ***** -->
-
-<!-- Container -->
-<div class="container-2">
-  <div class="box-2">
-    <div>Front</div> <!-- front -->
-    <div>Back</div>  <!-- back -->
-  </div>
-</div>
-
-<style>
-  .container-2 {
-    width: 200px;
-    height: 200px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid;
-
-    & .box-2 {
-      width: 120px;
-      height: 120px;
-      background-color: cornflowerblue;
+    .solar-system {
       position: relative;
-      /* Required to preserve 3d transformations on children
-      This property determines whether children of the element
-      are flattened or transformed in 3d. See: https://developer.mozilla.org/en-US/docs/Web/CSS/transform-style */
-      transform-style: preserve-3d;
-      transform: perspective(400px) rotateY(0deg);
-      transition: 1000ms;
-
-      & > div {
-        width: 100px;
-        height: 100px;
-        background-color: wheat;
-        font-size: 24px;
-        text-align: center;
-        line-height: 100px;
-        border-radius: 50%;
-        position: absolute;
-        left: 10px;
-        top: 10px;
-        /* Hides the back side of 3d elements */
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-      }
-      
-
-      & > div:last-child {
-        /* Flip the back side element */
-        transform: translateZ(-1px) rotateY(180deg);
-      }
+      width: 1200px;
+      height: 800px;
     }
-    &:hover > .box-2 {
-      /* Transition rotates on y axis */
-      transform: perspective(400px) rotateY(180deg);
+
+    /* Stars background */
+    .stars {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: transparent;
+      border-radius: 50%;
+      /* Create multiple stars using box-shadow */
+      box-shadow: 
+        100px 50px 0 1px white,
+        200px 150px 0 0.5px white,
+        300px 80px 0 1px white,
+        450px 200px 0 0.5px white,
+        600px 120px 0 1px white,
+        750px 300px 0 0.5px white,
+        850px 180px 0 1px white,
+        950px 100px 0 0.5px white,
+        1100px 250px 0 1px white,
+        150px 400px 0 0.5px white,
+        350px 500px 0 1px white,
+        550px 450px 0 0.5px white,
+        700px 550px 0 1px white,
+        900px 600px 0 0.5px white,
+        1050px 500px 0 0.5px white,
+        80px 650px 0 1px white,
+        400px 700px 0 0.5px white,
+        650px 720px 0 1px white,
+        920px 750px 0 0.5px white,
+        1120px 680px 0 0.5px white;
     }
-  }
 
-  body,
-  html {
-    height: 100%;
-  }
+    /* Sun */
+    .sun {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background-color: #FFD700;
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
 
-  body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-</style>
+    .sun-rays {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border-radius: 50%;
+      /* Create sun rays effect */
+      box-shadow: 
+        0 0 20px 5px rgba(255, 215, 0, 0.8),
+        0 0 40px 10px rgba(255, 215, 0, 0.5);
+    }
+
+    /* Orbital paths */
+    .orbit {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit-mercury {
+      width: 200px;
+      height: 200px;
+    }
+
+    .orbit-venus {
+      width: 280px;
+      height: 280px;
+    }
+
+    .orbit-earth {
+      width: 360px;
+      height: 360px;
+    }
+
+    .orbit-mars {
+      width: 440px;
+      height: 440px;
+    }
+
+    .orbit-jupiter {
+      width: 560px;
+      height: 560px;
+    }
+
+    .orbit-saturn {
+      width: 680px;
+      height: 680px;
+    }
+
+    .orbit-uranus {
+      width: 780px;
+      height: 780px;
+    }
+
+    .orbit-neptune {
+      width: 880px;
+      height: 880px;
+    }
+
+    /* Planets base styles */
+    .planet {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .planet-label {
+      position: absolute;
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      bottom: -20px;
+      white-space: nowrap;
+    }
+
+    /* Individual planets */
+    .mercury {
+      width: 20px;
+      height: 20px;
+      background-color: #696969;
+      left: 260px;
+      top: 390px;
+    }
+
+    .venus {
+      width: 30px;
+      height: 30px;
+      background-color: #FF8C00;
+      left: 350px;
+      top: 240px;
+    }
+
+    .venus .planet-label {
+      top: -20px;
+      bottom: auto;
+    }
+
+    .earth {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1E90FF 40%, #228B22 40%);
+      left: 450px;
+      top: 420px;
+    }
+
+    .mars {
+      width: 25px;
+      height: 25px;
+      background-color: #DC143C;
+      left: 540px;
+      top: 260px;
+    }
+
+    .mars .planet-label {
+      top: -20px;
+      bottom: auto;
+    }
+
+    .jupiter {
+      width: 60px;
+      height: 60px;
+      background: repeating-linear-gradient(
+        0deg,
+        #FFA500 0px,
+        #FFA500 8px,
+        #D2691E 8px,
+        #D2691E 16px
+      );
+      left: 660px;
+      top: 270px;
+    }
+
+    .jupiter .planet-label {
+      top: -25px;
+      bottom: auto;
+    }
+
+    .saturn {
+      width: 50px;
+      height: 50px;
+      background-color: #DDA0DD;
+      left: 800px;
+      top: 430px;
+      z-index: 5;
+    }
+
+    .saturn-ring {
+      position: absolute;
+      width: 80px;
+      height: 30px;
+      border: 3px solid #DDA0DD;
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      z-index: -1;
+    }
+
+    .uranus {
+      width: 35px;
+      height: 35px;
+      background-color: #87CEEB;
+      left: 920px;
+      top: 440px;
+    }
+
+    .neptune {
+      width: 35px;
+      height: 35px;
+      background-color: #0000CD;
+      left: 1040px;
+      top: 310px;
+    }
+
+    .neptune .planet-label {
+      top: -20px;
+      bottom: auto;
+    }
+
+    /* Comet */
+    .comet {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background-color: #FFA500;
+      border-radius: 50%;
+      left: 420px;
+      top: 320px;
+      z-index: 8;
+    }
+
+    .comet-tail {
+      position: absolute;
+      width: 40px;
+      height: 8px;
+      background: linear-gradient(90deg, #FFA500 0%, transparent 100%);
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-20deg);
+      border-radius: 50%;
+    }
+
+    .comet-label {
+      position: absolute;
+      color: #FF6347;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      left: 20px;
+      top: -5px;
+      white-space: nowrap;
+    }
+
+  </style>
 
 </body>
 </html>
+
